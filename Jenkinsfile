@@ -19,11 +19,13 @@ pipeline {
             }
         }
 
-        stage('3. Build & Tag Docker Image') {
-            steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
-            }
-        }
+        stage('Build & Tag Docker Image') {
+    steps {
+        bat '''
+            docker build -t localhost:5000/abh-app:3 -t localhost:5000/abh-app:latest .
+        '''
+    }
+}
 
         stage('4. Push Image to Registry') {
             steps {
