@@ -20,12 +20,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                echo "Checking Python application syntax..."
-
-                bat '"%PYTHON_PATH%" --version'
-                bat '"%PYTHON_PATH%" -m py_compile app.py'
-
-                echo "Python syntax check completed successfully!"
+                bat 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe app.py'
             }
         }
 
